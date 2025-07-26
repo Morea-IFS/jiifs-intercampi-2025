@@ -2161,14 +2161,30 @@ def generator_badge(request):
                         print("a: ",voluntary)
                         namebadge = 'voluntarios-jifs'
                         generate_badges(voluntary, user, '1',namebadge)
-                    elif team_badge == 'all_organization':
+                    elif team_badge == 'all_organization-am':
                         if user.is_staff: voluntary = Voluntary.objects.filter(type_voluntary=2)
                         else: voluntary = Voluntary.objects.filter(type_voluntary=2, admin=user)
                         if len(voluntary) == 0:
                             messages.error(request, "Não tem nenhum membro do apoio cadastrado!")
                             return redirect('badge')
                         namebadge = 'apoio-jifs'
-                        generate_badges(voluntary, user, '4',namebadge)
+                        generate_badges(voluntary, user, '5',namebadge)
+                    elif team_badge == 'all_organization-az':
+                        if user.is_staff: voluntary = Voluntary.objects.filter(type_voluntary=2)
+                        else: voluntary = Voluntary.objects.filter(type_voluntary=2, admin=user)
+                        if len(voluntary) == 0:
+                            messages.error(request, "Não tem nenhum membro do apoio cadastrado!")
+                            return redirect('badge')
+                        namebadge = 'apoio-jifs'
+                        generate_badges(voluntary, user, '6',namebadge)
+                    elif team_badge == 'all_organization-ci':
+                        if user.is_staff: voluntary = Voluntary.objects.filter(type_voluntary=2)
+                        else: voluntary = Voluntary.objects.filter(type_voluntary=2, admin=user)
+                        if len(voluntary) == 0:
+                            messages.error(request, "Não tem nenhum membro do apoio cadastrado!")
+                            return redirect('badge')
+                        namebadge = 'apoio-jifs'
+                        generate_badges(voluntary, user, '7',namebadge)
                     elif team_badge == 'all_trainee':
                         if user.is_staff: voluntary = Voluntary.objects.filter(type_voluntary=3)
                         else: voluntary = Voluntary.objects.filter(type_voluntary=3, admin=user)
